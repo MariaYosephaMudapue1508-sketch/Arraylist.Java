@@ -1,0 +1,42 @@
+import java.util.*;
+
+public class NewClass1 {
+
+    static class Item {
+        String name;
+        int price;
+        int qty;
+        int subtotal;
+
+        public Item(String name, int price, int qty) {
+            this.name = name;
+            this.price = price;
+            this.qty = qty;
+            this.subtotal = price * qty;
+        }
+    }
+
+    public static void main(String[] args) {
+        ArrayList<Item> itemList = new ArrayList<>();
+
+        
+        itemList.add(new Item("Bags", 100000, 2));
+        itemList.add(new Item("Hat", 20000, 2));
+
+        System.out.println("\nNo  Item       Price   Qty   Subtotal");
+        System.out.println("--------------------------------------");
+
+        int total = 0;
+        int no = 1;
+
+        for (Item item : itemList) {
+            System.out.printf("%-3d %-10s %-7d %-5d %d%n",
+                    no, item.name, item.price, item.qty, item.subtotal);
+            total += item.subtotal;
+            no++;
+        }
+
+        System.out.println("--------------------------------------");
+        System.out.println("Total: " + total);
+    }
+}
